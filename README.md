@@ -1,4 +1,4 @@
-# cpp-proportion-solver# 📐 Proportion Calculator (C++)
+# 📐 Proportion Calculator (C++)
 
 A C++ command-line application designed to solve and verify mathematical proportions.
 
