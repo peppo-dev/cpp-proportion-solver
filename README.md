@@ -16,4 +16,4 @@ Hi! I'm a **12-year-old aspiring Software Engineer**. I am currently learning C+
 
 1. Compile the code using standard C++ compiler:
    ```bash
-   g++ -o proportion_calculator main.cpp
+   g++ -o proporzioni.cpp
