@@ -35,5 +35,4 @@ Using any standard C++ compiler (like `g++`):
   ```bash
   g++ -o proporzioni proporzioni.cpp
 * **Percentage & Discount Calculator:** *
- '''bash
   *g++ -o percentuali percentuali.cpp*
