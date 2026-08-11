@@ -1,93 +1,120 @@
 #include <iostream>
 #include <string>
-#include <cmath>
 
 using namespace std;
+
 int main()
 {
-    cout << "Vuoi calcolare uno sconto o una percentuale?" << endl;
-    string scpe;
-    cin >> scpe;
-    if (scpe == "percentuale")
-    {
-        string cosa;
-        cout << "Cos è che ti manca?(tasso, totale, parte)" << endl;
-        cin >> cosa;
-        if (cosa == "tasso")
-        {
-            float parte;
-            float totale;
-            cout << "inserisci il valore del numero intero" << endl;
-            cin >> totale;
-            cout << "inserisci il valore della parte (numero intero a cui e stato applicato la percentuale)" << endl;
-            cin >> parte;
-            cout << "il tasso percentuale è ";
-            cout << parte * 100 / totale << endl;
-            
-        }
-        if (cosa == "totale")
-        {
-            float parte;
-            float tasso_percentuale;
-            cout << "inserisci il valore della parte" << endl;
-            cin >> parte;
-            cout << "inserisci il valore del tasso percentuale" << endl;
-            cin >> tasso_percentuale;
-            cout << "il valore del totale è ";
-            cout << 100 * parte / tasso_percentuale << endl;
+    char choice = 'y';
 
-        }
-        if (cosa == "parte")
-        {
-            float totale;
-            float tasso_percentuale;
-            cout << "inserisci il valore del totale " << endl;
-            cin >> totale;
-            cout << "inserisci il valore del tasso_percentuale" << endl;
-            cin >> tasso_percentuale;
-            cout << "il valore del numero intero a cui e stato applicato la percentuale è ";
-            cout << tasso_percentuale * totale / 100 << endl;
-        }
-    }
-    if (scpe == "sconto")
+    while (choice == 'y' || choice == 'Y')
     {
-        string cosa;
-        cout << "cosa vuoi calcolare? (tasso, sconto, listino)" << endl;
-        cin >> cosa;
-        if (cosa == "tasso")
-        {
-            float sconto;
-            float listino;
-            cout << "inserisci il valore dello sconto" << endl;
-            cin >> sconto;
-            cout << "inserisci il valore del prezzo di listino" << endl;
-            cin >> listino;
-            cout << "il valore del tasso è ";
-            cout << sconto * 100 / listino << endl;
-        }
-        if (cosa == "sconto")
-        {
-            float listino;
-            float tasso;
-            cout << "inserisci il valore del prezzo di listino" << endl;
-            cin >> listino;
-            cout << "inserisci il valore del tasso di sconto" << endl;
-            cin >> tasso;
-            cout << "il valore dello sconto in euro e ";
-            cout << tasso * listino / 100 << endl;
+        string operation_type;
+        cout << "\nDo you want to calculate a discount or a percentage? (discount/percentage): ";
+        cin >> operation_type;
 
-        }
-        if (cosa == "listino")
+        if (operation_type == "percentage")
         {
-            float tasso;
-            float sconto;
-            cout << "inserisci il valore del tasso di sconto " << endl;
-            cin >> tasso;
-            cout << "inserisci il valore dello sconto in euro " << endl;
-            cin >> sconto;
-            cout << "il valore del prezzo di listino è ";
-            cout << sconto * 100 / tasso << endl;
+            string missing_value;
+            cout << "What value are you looking for? (rate, total, part): ";
+            cin >> missing_value;
+
+            if (missing_value == "rate")
+            {
+                float part, total;
+                cout << "Enter the total amount: ";
+                cin >> total;
+                cout << "Enter the part amount: ";
+                cin >> part;
+
+                if (total != 0)
+                    cout << "The percentage rate is: " << (part * 100 / total) << "%\n";
+                else
+                    cout << "Error: Division by zero is not allowed.\n";
+            }
+            else if (missing_value == "total")
+            {
+                float part, rate;
+                cout << "Enter the part amount: ";
+                cin >> part;
+                cout << "Enter the percentage rate: ";
+                cin >> rate;
+
+                if (rate != 0)
+                    cout << "The total amount is: " << (100 * part / rate) << "\n";
+                else
+                    cout << "Error: Division by zero is not allowed.\n";
+            }
+            else if (missing_value == "part")
+            {
+                float total, rate;
+                cout << "Enter the total amount: ";
+                cin >> total;
+                cout << "Enter the percentage rate: ";
+                cin >> rate;
+
+                cout << "The calculated part is: " << (rate * total / 100) << "\n";
+            }
+            else
+            {
+                cout << "Invalid option selected.\n";
+            }
         }
+        else if (operation_type == "discount")
+        {
+            string missing_value;
+            cout << "What do you want to calculate? (rate, discount, list_price): ";
+            cin >> missing_value;
+
+            if (missing_value == "rate")
+            {
+                float discount_amount, list_price;
+                cout << "Enter the discount amount: ";
+                cin >> discount_amount;
+                cout << "Enter the list price: ";
+                cin >> list_price;
+
+                if (list_price != 0)
+                    cout << "The discount rate is: " << (discount_amount * 100 / list_price) << "%\n";
+                else
+                    cout << "Error: Division by zero is not allowed.\n";
+            }
+            else if (missing_value == "discount")
+            {
+                float list_price, rate;
+                cout << "Enter the list price: ";
+                cin >> list_price;
+                cout << "Enter the discount rate: ";
+                cin >> rate;
+
+                cout << "The discount amount is: " << (rate * list_price / 100) << "\n";
+            }
+            else if (missing_value == "list_price")
+            {
+                float rate, discount_amount;
+                cout << "Enter the discount rate: ";
+                cin >> rate;
+                cout << "Enter the discount amount: ";
+                cin >> discount_amount;
+
+                if (rate != 0)
+                    cout << "The original list price is: " << (discount_amount * 100 / rate) << "\n";
+                else
+                    cout << "Error: Division by zero is not allowed.\n";
+            }
+            else
+            {
+                cout << "Invalid option selected.\n";
+            }
+        }
+        else
+        {
+            cout << "Invalid input. Please enter 'discount' or 'percentage'.\n";
+        }
+
+        cout << "\nDo you want to perform another calculation? (y/n): ";
+        cin >> choice;
     }
+
     return 0;
 }
