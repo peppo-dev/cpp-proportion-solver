@@ -14,7 +14,7 @@ Hi! I'm a **12-year-old aspiring Software Engineer**. I am currently learning C+
   - Proportions involving Sums ($x + y = S$) or Differences ($x - y = D$).
 - **Verify Proportions:** Checks if four given numbers satisfy the fundamental property of proportions ($a \times d = b \times c$).
 
-### 2. Percentage & Discount Calculator (`calculator.cpp`)
+### 2. Percentage & Discount Calculator (`percentuali.cpp`)
 - **Percentage Calculator:** Find any missing parameter:
   - Percentage rate ($rate = \frac{part \times 100}{total}$)
   - Total value ($total = \frac{part \times 100}{rate}$)
@@ -34,3 +34,6 @@ Using any standard C++ compiler (like `g++`):
 * **Proportion Calculator:**
   ```bash
   g++ -o proporzioni proporzioni.cpp
+* **Percentage & Discount Calculator:** *
+ '''bash
+  *g++ -o percentuali percentuali.cpp*
