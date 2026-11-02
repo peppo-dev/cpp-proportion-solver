@@ -3,7 +3,7 @@
 A collection of C++ command-line applications designed to solve mathematical proportions, calculate percentages, and determine discounts.
 
 ## 👨‍💻 About Me
-Hi! I'm a **12-year-old aspiring Software Engineer**. I am currently learning C++ and building simple yet functional projects to practice my coding logic, mathematical problem solving, and program structure.
+Hi! I'm a **13-year-old aspiring Software Engineer**. I am currently learning C++ and building simple yet functional projects to practice my coding logic, mathematical problem solving, and program structure.
 
 ## ✨ Features
 
